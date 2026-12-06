@@ -1,7 +1,47 @@
 # Changes
 
 What is new in each version of vEditor. Downloads are on the [releases page](https://github.com/vEditor-cmyk/vEditor/releases);
-vEditor tells you when a newer version is out (*Help → Check for Updates* looks at once).
+*Help → Check for Updates…* in vEditor tells you whether a newer version is out.
+
+## 3.0.0 — 2026-12-07
+
+vEditor 3 is a new program with the same tools: written again in Rust as one native Windows program, with no web
+view, no Python and no CodeWalker behind it. Most jobs are many times faster, and what it writes is the same.
+
+**What is different**
+
+- **One native program** — `vEditor.exe` draws its window itself on your graphics card (Vulkan or DirectX 12).
+  2.x was a web page in Microsoft Edge WebView2 with a Python program behind it (the `veditor-api` folder); both are
+  gone.
+- **Faster** — the same jobs on the same files: opening the World 8.3 times faster, Check All Vehicles 30 times,
+  Texture Batch's list of a folder 205 times and its Convert 25 times; reading a server's vehicles 1.2 times. How it
+  was measured: [Performance](https://github.com/vEditor-cmyk/vEditor#performance).
+- **The same results** — every tool was compared with 2.0.3 on the same files; where both write a file, vEditor 3
+  writes the same bytes.
+- **No CodeWalker needed for anything** — Export / Import XML, MLO Tools' *Build* and the Prop Tool used your own
+  CodeWalker in 2.x. vEditor now writes and reads CodeWalker's XML itself, byte for byte as CodeWalker does.
+- **A new window** — a menu bar, tabs for tools and files (drag them into order, right-click to close), the Content
+  Browser (Ctrl+Space) and the Details of the tool in front on the right. Nothing is open at start: the Start page
+  lists the tools, and Ctrl+1 … Ctrl+8 open the main ones. *Help → Controls…* lists the keys of every view.
+- **Updates** — vEditor no longer looks for a new version when it starts: *Help → Check for Updates…* asks GitHub
+  when you want to know.
+
+**Installing**
+
+- Unzip `vEditor-3.0.0-win64.zip` into a folder of its own and run `vEditor.exe` in it; keep the `mlo_presets`
+  folder beside it. Do not unzip it over 2.x — it is a different program. The game and resources folders you chose
+  in 2.x are found. Once you are happy with vEditor 3, the 2.x folder can be deleted.
+- The first time, Windows may show *"Windows protected your PC"* (vEditor is not signed with a paid certificate):
+  *More info → Run anyway*.
+- `THIRD-PARTY-NOTICES.txt` in the zip lists the software vEditor is built with, and their licences.
+
+**Not in 3.0**
+
+- The Image Editor no longer opens `.psd` files (2.x opened simple ones): save a PNG from Photoshop instead, or keep
+  layers in vEditor's own `.vimg`.
+- *Settings → Appearance* — the window has one look.
+
+As before: keep backups, and try what vEditor makes on a test server first.
 
 ## 2.0.3 — 2026-11-26
 
@@ -125,7 +165,7 @@ camera angles back.
 
 A new vEditor: the same tools in a new interface — cleaner, quicker to start, with a smoother World — plus whole
 animations made by AI on your own graphics card, a 3D Editor for the game's models, and more for MLOs. See the
-[README](README.md#tools).
+[README](README.md#the-tools-at-a-glance).
 
 **The new interface**
 
@@ -192,7 +232,7 @@ animations made by AI on your own graphics card, a 3D Editor for the game's mode
 ## 1.5.0 — 2026-11-01
 
 The map of the radar and the pause map in colours of your own, houses built on a grid as in The Sims, and the
-ground, grass, pools, ponds, waterfalls and rivers around an interior — see the [README](README.md#tools).
+ground, grass, pools, ponds, waterfalls and rivers around an interior — see the [README](README.md#the-tools-at-a-glance).
 
 **Map Colours — the radar and the pause map** (*Tools → Map Colours*)
 
@@ -247,7 +287,7 @@ ground, grass, pools, ponds, waterfalls and rivers around an interior — see th
 ## 1.4.0 — 2026-10-29
 
 Interiors of your own drawn where they stand on the map, seats for sit scripts, pictures of clothes, a larger
-Vehicle Tool, collision and materials for models — see the [README](README.md#tools).
+Vehicle Tool, collision and materials for models — see the [README](README.md#the-tools-at-a-glance).
 
 **MLO Tools — interiors of your own** (*Tools → MLO Tools*, Ctrl+Shift+M — the World's 🏠 MLO mode, Shift+4)
 
@@ -370,7 +410,7 @@ CodeWalker's library.
 ## 1.3.0 — 2026-10-22
 
 A prop maker, the city's lights at night, navmesh made anew, weapon sockets, clothes moved between components and
-props — see the [README](README.md#tools).
+props — see the [README](README.md#the-tools-at-a-glance).
 
 **New tools**
 
@@ -458,7 +498,7 @@ page, copies to the other character — what they write was read back by CodeWal
 
 ## 1.2.0 — 2026-10-17
 
-Weapon skins — see the [README](README.md#weapon-tool) and the [video](README.md#showcase).
+Weapon skins — see the [README](README.md#weapon-tool).
 
 - **Add Skin** (Weapon Tool → *Components*, or *Add Weapon ▾ → Skin for a Game Weapon…*) — a finish made the way
   the game makes its own (the Pistol .50's Platinum Pearl Deluxe): while it is on, the weapon and the clips,
@@ -529,7 +569,7 @@ Maps and interiors, edited where they are — see the [README](README.md#world-a
 
 ## 1.0.0 — 2026-10-15
 
-The first version published here. What it has — see the [README](README.md#tools) for each tool:
+The first version published here. What it has — see the [README](README.md#the-tools-at-a-glance) for each tool:
 
 - **Content Browser and RPF Explorer** — the game's archives, your server's resources and your own folders in one
   place; files read from the game directly, edited in archives and on disk.
