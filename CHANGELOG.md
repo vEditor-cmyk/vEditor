@@ -3,6 +3,56 @@
 What is new in each version of vEditor. Downloads are on the [releases page](https://github.com/vEditor-cmyk/vEditor/releases);
 *Help → Check for Updates…* in vEditor tells you whether a newer version is out.
 
+## 3.0.1 — 2026-12-09
+
+Paint the skin weights of your clothes, see the game's clothes in 3D before you add them, and the camera's mouse look
+holds the cursor again.
+
+**Cloth Tool**
+
+- **Paint Skin Weights…** (new) — paint which bones each vertex of an item follows, the way Blender's Weight Paint
+  mode works. Right-click an item that has a model (or use its tools in the Details) → *Paint Skin Weights…*. The item
+  is shown on its character, standing or in Idle / Walk / Run / Sprint, coloured by the weight of the bone you chose
+  (blue 0 → green → yellow → red 1).
+  - Brushes Draw / Add / Subtract / Smooth with Weight, Radius (F), Strength (Shift+F) and six falloffs; X-Mirror
+    paints the left and right bones together; Ctrl+click picks the bone that weighs most under the mouse.
+  - A vertex always keeps at most 4 bones adding up to the full weight; *Normalize All* and *Clean* tidy the rest.
+  - Undo / Redo per stroke (Ctrl+Z / Ctrl+Y); vEditor asks before closing with strokes not saved.
+  - *Save* (Ctrl+S, in Edit Mode) first copies the file into the pack's `.veditor_backup` folder, then writes only
+    the weights that changed. Lower LODs follow the highest one (a choice, on by default).
+  - Not tried in game yet: try it on a copy of a pack first.
+- **Add ▸ From the Game…** — the tiles show the items in 3D, and the item you point at is shown large in 3D: turn it
+  with the mouse, alone or on its character, and click through its texture variations.
+
+**Attach Prop**
+
+- Rotate / Move, Local / World and Undo / Redo are on a bar over the view, as in the animation editor.
+- Your own config line (*Copy Custom*) is written in a code editor with Lua colours and line numbers (*Edit…*); a
+  field's button puts its `{name}` in where the cursor is.
+
+**3D views**
+
+- The Front / Back / Left / Right orthographic views show the grid standing upright behind the model.
+
+**Fixed**
+
+- **The camera's mouse look holds the cursor again** ([#1](https://github.com/vEditor-cmyk/vEditor/issues/1)) —
+  while the right mouse button turns the camera in the World (every mode, MLO Tools too), the cursor is hidden and
+  stays where it is. Before, it stayed visible, ran over the side panels and the look stopped.
+- **New textures get the game's own header** — earlier versions wrote a new texture with a reference count of 0
+  where every texture of the game has 1. The game may free such a texture while it is still in use, which is the
+  likely cause of a crash we saw (the fix is not proven in game yet). Every `.ytd` vEditor writes now gets the game's
+  header. A `.ytd` made by an older vEditor is mended when you open it in vEditor and save it again.
+
+**What comes next**
+
+The plan for the next big tool — building a map of your own with Unreal-style tools (landscapes, roads, modular
+buildings, LOD) — is in [ROADMAP.md](ROADMAP.md). Its first part, *New World*, is being built and tried on a test
+server; it is not in this release.
+
+**Installing** — unzip `vEditor-3.0.1-win64.zip` in place of the 3.0.0 folder (your settings are kept). As before:
+keep backups, and try what vEditor makes on a test server first.
+
 ## 3.0.0 — 2026-12-07
 
 vEditor 3 is a new program with the same tools: written again in Rust as one native Windows program, with no web

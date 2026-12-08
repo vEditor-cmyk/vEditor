@@ -6,7 +6,7 @@ and walk styles, clothing, tattoos, weapons and vehicles — reading the game's 
 extracting first.
 
 **[⬇ Download the latest version](https://github.com/vEditor-cmyk/vEditor/releases/latest)** — Windows, free ·
-[what is new](CHANGELOG.md) · [how to install](#download-and-install)
+[what is new](CHANGELOG.md) · [what comes next](#roadmap) · [how to install](#download-and-install)
 
 <a href="https://buymeacoffee.com/veditor"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=veditor&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="40"></a>
 
@@ -304,8 +304,9 @@ Four tools under *Tools*: **Animation Library** (Ctrl+2), **Animation Capture**,
 WebM, animated WebP or GIF, any size, with a transparent background; looks and camera angles saved as presets.
 
 **Attach Prop** — put props (the game's, your resources', your mods') on a character's bones, place them with the
-handle, and copy the `AttachEntityToEntity` line — or your own config line with **Copy Custom**. **In Game**
-shows the props on your character in your running game as you move them, escrow-locked props too.
+handle, and copy the `AttachEntityToEntity` line — or your own config line with **Copy Custom** (written in a code
+editor). **In Game** shows the props on your character in your running game as you move them, escrow-locked props
+too.
 
 **Interact Object** — a bench, a chair or a sofa and its seats for a sit script: place the character on each seat,
 give each seat its animations, and copy the finished Lua config with an example script.
@@ -316,8 +317,12 @@ give each seat its animations, and copy the finished Lua config with an example 
 
 - **Your clothing packs as the game sees them** — in `server.cfg` order, with **the number every item has in
   game**; checks against the game's limits, VRAM estimates, FiveM's size warnings.
-- **Edit Mode** — new packs, add models (your files or **any of the game's clothes**) to the male, the female or
-  both characters, delete, reorder, move between packs, copy or move items to the other character.
+- **Edit Mode** — new packs, add models (your files or **any of the game's clothes**, seen in 3D before you add
+  them) to the male, the female or both characters, delete, reorder, move between packs, copy or move items to the
+  other character.
+- **Paint Skin Weights** — paint which bones each vertex of an item follows, as in Blender's Weight Paint mode: the
+  item on its character, standing or moving, brushes with falloff, X-Mirror, undo per stroke; saved with a backup
+  first, only the weights that changed written.
 - **Per item** — type, flags, audio, first-person model, physics, shop settings; **Change Type** (a prop into a hat,
   a component into a prop) moves the model to the right bone.
 - **Duplicate check** — tells you when a model is already in a pack, listed by pack with each item's number in game.
@@ -406,6 +411,14 @@ for every change, backups before saving.
   key. **OpenAI and Gemini** need an API key of your own.
 - **Kimodo** needs no account and no key: install it from *File → AI Models…* — a large download (its text encoder
   alone is about 16 GB). Fast with an NVIDIA graphics card.
+
+## Roadmap
+
+What I plan to build next is in **[ROADMAP.md](ROADMAP.md)**: tools for making a whole new map of your own, the way
+Unreal Engine does it — landscapes you sculpt and paint, spline roads with working traffic, buildings made from
+module kits, and LODs so the map shows from far away. Its first part, *New World* (landscapes, painted materials,
+grass, props and export to a FiveM resource), is being built and tried on a test server; it will come in a later
+version. Bug reports and wishes are welcome under [Issues](https://github.com/vEditor-cmyk/vEditor/issues).
 
 ## Download and install
 
