@@ -19,6 +19,21 @@
 
 ---
 
+## Showcase
+
+New World as vEditor draws it today: a work in progress, not a picture from the game. The test land (2 km × 2 km) was
+shaped and painted by a script with the same sculpt, erosion and paint code as New World's brushes; the 1,500 trees
+are GTA V's own props placed on it.
+
+| | |
+|---|---|
+| ![A mountain valley seen from above in New World](showcase/new-world-overview.jpg) | ![Pine trees and grass on the valley floor, at eye height](showcase/new-world-valley.jpg) |
+| Sculpted mountains with eroded slopes, painted by slope and height | On the valley floor: the game's trees and the grass New World grows |
+| ![Paint mode with four material layers: grass, dirt, rock and snow](showcase/new-world-paint.jpg) | ![The Export to FiveM dialog over the world](showcase/new-world-export.jpg) |
+| Paint: four material layers, each with its share of the land | Export to FiveM: the world becomes a resource folder (data only, no script) |
+
+---
+
 ## Design principles
 
 1. **Author in pieces, export merged:** The editor works with modules, splines and heightfields. On export, merge them into one drawable per building or per cell to keep entity and draw-call counts low.
