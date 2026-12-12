@@ -3,6 +3,39 @@
 What is new in each version of vEditor. Downloads are on the [releases page](https://github.com/vEditor-cmyk/vEditor/releases);
 *Help → Check for Updates…* in vEditor tells you whether a newer version is out.
 
+## 3.0.2 — 2026-12-12
+
+Two faults of MLO Tools reported in [#2](https://github.com/vEditor-cmyk/vEditor/issues/2) are fixed, and vEditor tells
+you by itself when a newer version is out.
+
+**MLO Tools**
+
+- **Edit in 3D Editor works again** ([#2](https://github.com/vEditor-cmyk/vEditor/issues/2)) — it worked in 2.0.3 and
+  was switched off in 3.0.0 and 3.0.1. For a model you took into the MLO (*Take Into the MLO*): the button in its
+  Details, or right-click it in the view. It opens as the MLO has it, with the faces you deleted there gone.
+  - **Collision** on the 3D Editor's bar shows the MLO's collision files around the model, to edit together with it.
+  - *Save* (Ctrl+S) puts the model and the collision back into the MLO as one undo step, and *Build* writes them into
+    the resource. Save the MLO once before: the edited files are kept in its resource.
+- **The mouse wheel over a menu or a list scrolls only that** ([#2](https://github.com/vEditor-cmyk/vEditor/issues/2)) —
+  the view behind it no longer zooms. The same fix is in every mode of the World.
+- *Back to the Model as Taken In* shows the model as it was right away.
+- The search field of the material picker and of the Brush is easier to read, and so are the picker's buttons.
+
+**Update notice**
+
+- A few seconds after vEditor starts it asks GitHub once whether a newer version is out, and opens the
+  *Check for Updates* window only when there is one. Nothing is downloaded or installed, and nothing about you or your
+  files is sent. *Not This Version* hides that version; to switch the check off, untick *Check for updates when vEditor
+  starts* in *Help → Check for Updates…*. 3.0.0 and 3.0.1 do not have this yet: they only look when you ask.
+
+**Content Browser**
+
+- **Props** — the details of a prop (size, LOD distance, where it is defined) are in a *Properties…* window now:
+  right-click the prop, or Alt+Enter. The list has the whole height of the panel.
+
+**Installing** — unzip `vEditor-3.0.2-win64.zip` in place of the old folder (your settings are kept). As before: keep
+backups, and try what vEditor makes on a test server first.
+
 ## 3.0.1 — 2026-12-09
 
 Paint the skin weights of your clothes, see the game's clothes in 3D before you add them, and the camera's mouse look

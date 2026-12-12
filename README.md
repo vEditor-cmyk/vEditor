@@ -21,8 +21,9 @@ I will keep adding tools as far as I can.
   Kimodo, the motion model that runs on your own computer, costs nothing. Every AI feature is optional. If vEditor
   saves you time and you would like to support it, you can [buy me a coffee](https://buymeacoffee.com/veditor) —
   never needed, always appreciated.
-- **Private.** No account, no telemetry, nothing sent to a server of mine. vEditor goes online only when you ask it
-  to: *Help → Check for Updates…*, **Generate** on an AI feature, downloads you start yourself (Kimodo, the video
+- **Private.** No account, no telemetry, nothing sent to a server of mine. By itself vEditor goes online for one thing
+  only: when it starts it asks GitHub once whether a newer version is out (you can switch that off). Everything else
+  happens when you ask for it: **Generate** on an AI feature, downloads you start yourself (Kimodo, the video
   reader), and talking to your own FiveM server (*Send to Game*, Attach Prop's *In Game*). Settings, API keys
   (encrypted by Windows for your account) and caches stay on your computer.
 
@@ -439,9 +440,10 @@ page: in PowerShell, `Get-FileHash .\vEditor-<version>-win64.zip`.</sub>
 **Coming from 2.x** — unzip vEditor 3 into a folder of its own (it is a different program; the old `veditor-api`
 folder is not needed). The game and resources folders you chose in 2.x are found.
 
-**Updating** — *Help → Check for Updates…* asks GitHub whether a newer version is out; vEditor never checks or
-updates by itself. Download the new zip and unzip it in place of the old folder: your settings, API keys and caches
-are kept, since they are not in that folder. [CHANGELOG.md](CHANGELOG.md) says what changed.
+**Updating** — vEditor asks GitHub when it starts whether a newer version is out and tells you if there is one; it
+never downloads or installs anything by itself. *Help → Check for Updates…* asks at any time, and has the tick that
+switches the check at start off. Download the new zip and unzip it in place of the old folder: your settings, API keys
+and caches are kept, since they are not in that folder. [CHANGELOG.md](CHANGELOG.md) says what changed.
 
 **Optional extras**
 
