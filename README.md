@@ -44,7 +44,9 @@ Nothing is open when vEditor starts: the Start page lists the tools, and each op
 | [Timecycle Editor](#timecycle-editor) | World, F6 | the game's light, sky and fog by weather and time of day |
 | [Map Colours](#map-colours) | *Tools → Map Colours* | the radar and the pause map in colours of your own |
 | [Animations](#animations) | *Tools → Animation Library* (Ctrl+2), *Attach Prop* (Ctrl+3) | play, edit, blend, import, capture; walk styles; props on bones; seats |
-| [Cloth Tool](#cloth-tool) | *Tools → Cloth Tool* (Ctrl+5) | clothing packs, item numbers, tattoos, pictures of clothes |
+| [Cloth Tool](#cloth-tool) | *Tools → Cloth Tool* (Ctrl+5) | clothing packs, item numbers, duplicates, cloth physics, tattoos, pictures of clothes |
+| [Hair Tool (BETA)](#hair-tool-beta) | *Tools → Hair Tool* | hairstyles made from nothing, as grooms |
+| [Nature Tool (BETA)](#nature-tool-beta) | *Tools → Nature Tool* | trees, bushes, grass and rocks of your own, or in the place of the game's |
 | [Weapon Tool](#weapon-tool) | *Tools → Weapon Tool* (Ctrl+6) | add-on weapons, skins, attachments |
 | [Vehicle Tool](#vehicle-tool) | *Tools → Vehicle Tool* (Ctrl+7) | sirens, liveries, mods, plates, handling, new vehicles |
 | [Prop Tool](#prop-tool) | *Tools → Prop Tool* | your OBJ / FBX / glTF models made into props |
@@ -95,6 +97,10 @@ times faster. Reading a server's vehicle resources is the exception: 1.2×.
 - **Menu bar** — *File* (Open File…, Settings…, AI Models…, Folders…), *View*, *Tools*, *Game* (read the game and the
   resources again, Go to Coordinates…), *Help* (*Controls…* lists the keys of every view).
 - **Asks before closing** a tab or the program with unsaved work.
+- **Eight languages** — *File → Settings… → Language*: English, 简体中文, 日本語, 한국어, ไทย, Français, Español,
+  Português. Menus, buttons, headings and fields are translated; longer descriptions and many tooltips are still in
+  English for now. Files vEditor writes stay in English. A `lang\<code>.json` beside `vEditor.exe` (English text →
+  your words) corrects or adds translations.
 
 ### Content Browser and the game's files
 
@@ -295,8 +301,8 @@ Four tools under *Tools*: **Animation Library** (Ctrl+2), **Animation Capture**,
 - **Characters** — up to 8 more characters in the scene, each with its own animation, standing free or attached to
   the first (a carry, a hug, a handshake); copy the Lua for both.
 - **Scene Props** — a chair, sofa or table set down around the character to pose against.
-- **Blend** — mix an animation into a movement part by part (head, chest, arms, legs) — talking on a radio while
-  running, for example.
+- **Blend** — mix animations into a movement part by part (head, chest, arms, legs, down to a shoulder or a hand),
+  as many as you like, each part mirrored on its own — talking on a radio while running, for example.
 - **Walk Style** — a whole walk style (idle, walk, run, sprint, starts, stops, turns) made from the game's with your
   layer on top — a radio, a phone — with cover, two-handed weapons and every vehicle seat; exported as a resource
   ready to `ensure`. Seen in game.
@@ -327,6 +333,12 @@ give each seat its animations, and copy the finished Lua config with an example 
 - **Per item** — type, flags, audio, first-person model, physics, shop settings; **Change Type** (a prop into a hat,
   a component into a prop) moves the model to the right bone.
 - **Duplicate check** — tells you when a model is already in a pack, listed by pack with each item's number in game.
+- **Duplicates…** — a whole folder of clothes you got, checked against every pack your server starts (both
+  characters, every type) and against itself: what is new, what is already on the server and where; *Copy the New
+  Models To…* copies only the new ones, the folder itself unchanged.
+- **Paint Cloth Physics… and Make Cloth** — paint which parts of an item move with the game's cloth and how far, and
+  watch it swing on the character; on an item with no cloth, paint the parts that should move and *Make Cloth* makes
+  the cloth (`.yld`) for them, the model backed up first.
 - **Replacing the game's clothes** — the game's own items a pack streams over are listed with its own, numbered as
   in game (also when the pack brings its own `mp_m_freemode_01.ymt` with more numbers), and its files can be listed
   on their own: search, filter by type or character, open any of them.
@@ -338,6 +350,29 @@ give each seat its animations, and copy the finished Lua config with an example 
 - **Cloth Capture** (*Tools → Cloth Capture*) — pictures, GIFs or videos of clothing items, alone or worn, one or a
   whole pack, named by their number in game (as fivem-greenscreener names them); saved looks and camera angles,
   anti-aliasing up to Ultra.
+
+### Hair Tool (BETA)
+
+*Tools → Hair Tool* — hairstyles made from nothing, the way Unreal's MetaHuman grooms are made.
+
+- **Paint where hair grows** on the character's head (hairlines Full, Receding, Top Only), plant guides and shape them
+  in the view: comb, length, puff, smooth, cut and delete, mirrored left ↔ right.
+- **Strands and cards** — thousands of strands grown round the guides (clumps, curls, waves, frizz, flyaways), then
+  the cards the game draws, with their texture made of the strands. Six starts, from a buzz cut to very long or curly.
+- **Export** as a hair for a clothing pack (`.ydd` with its lower levels, `.ytd`). The hair does not move in game.
+- A beta: not tried in game yet.
+
+### Nature Tool (BETA)
+
+*Tools → Nature Tool* — trees, bushes, branches, stumps, logs, grass and rocks.
+
+- **Grown from numbers or drawn** — a trunk from numbers or through points you place, branch levels, branches drawn
+  by hand, pruning; 25 presets; bark, leaves, grass and rock pictures with colours of your own; a wind preview.
+- **Exported for FiveM** — a resource with three levels of detail, collision and the textures, warned when a model is
+  past the game's limits.
+- **In the place of the game's trees** — an item can take the name of one of the game's trees, bushes or stumps, so
+  every one of them on the map becomes yours.
+- A beta: an exported oak was seen in game; much else was not.
 
 ### Weapon Tool
 
@@ -429,8 +464,9 @@ need it). It is made for GTA V Legacy, the version FiveM runs.
 
 1. Download `vEditor-<version>-win64.zip` from the
    **[latest release](https://github.com/vEditor-cmyk/vEditor/releases/latest)**.
-2. Unzip it anywhere — it gives a `vEditor` folder — and run `vEditor.exe` in it. Keep the `mlo_presets` folder
-   beside it: it is MLO Tools' library of materials, doors and props.
+2. Unzip it anywhere — it gives a `vEditor` folder — and run `vEditor.exe` in it. Keep the `mlo_presets` and
+   `nature_presets` folders beside it: MLO Tools' library of materials, doors and props, and the Nature Tool's
+   pictures of bark, leaves, grass and rock.
 3. The first time, Windows may show **"Windows protected your PC"**: vEditor is not signed with a paid
    certificate, so Windows does not know it yet. Click **More info → Run anyway**.
 

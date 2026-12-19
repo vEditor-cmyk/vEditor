@@ -3,6 +3,61 @@
 What is new in each version of vEditor. Downloads are on the [releases page](https://github.com/vEditor-cmyk/vEditor/releases);
 *Help → Check for Updates…* in vEditor tells you whether a newer version is out.
 
+## 3.0.3 — 2026-12-19
+
+vEditor speaks eight languages now, the Cloth Tool makes clothes move, and two new tools are here as betas: the
+Hair Tool and the Nature Tool.
+
+**Languages**
+
+- *File → Settings… → Language*: English, 简体中文 (Simplified Chinese), 日本語, 한국어, ไทย, Français, Español,
+  Português. The window changes at once and keeps the choice for the next start.
+- This first round translates the short texts: menus, buttons, tabs, headings, field names, lists and questions. Longer
+  descriptions and many tooltips are still in English; they come in the next versions.
+- What you type is never translated, and the files vEditor writes (Lua, XML, meta, README) stay in English.
+- A translation you would put differently: a file `lang\<code>.json` beside `vEditor.exe` (for example `lang\th.json`,
+  English text → your words) is read over the built-in one.
+
+**Cloth Tool**
+
+- **Duplicates…** (on the Clothing bar) — choose a folder of clothes you got, and every model in it is looked for in
+  every pack your server starts, for both characters and every type, and in the folder itself. Each file is listed as
+  new, already on the server (where, with its number in game) or twice in the folder. *Copy the New Models To…* copies
+  only the new ones, with their textures and `.yld`; the folder you looked through is not changed.
+- **Paint Cloth Physics…** (right-click an item) — paint which parts of an item move with the game's cloth and how far,
+  hold parts still, and watch it swing on the character standing or walking.
+- **Make Cloth** — the same page on an item that has no cloth yet: paint the parts that should move (a scarf's ends, a
+  strap, a coat's tail) and vEditor makes the cloth for them and writes the `.yld` beside the model. A backup of the
+  model is kept first; *Put Back the Model* returns it as it was. New — try it on a test server first.
+
+**Animations**
+
+- **Blend** takes any number of animations laid over a base, each with its own body parts — the head, the arms and the
+  legs open into pieces (shoulder, upper arm, forearm, hand …) — each part mirrored on its own if you like, dragged into
+  the order you want.
+- **Walk Style** can be made from the multiplayer characters' own movement sets; *Another…* lists every movement set
+  of the game, your resources and the `mods` folder.
+- Characters in the views: a hair's shell is no longer drawn as black bars over the face, and clothes made of cloth
+  follow the body instead of flying about.
+
+**Hair Tool (BETA)** — *Tools → Hair Tool*
+
+- Hairstyles made from nothing, the way Unreal's MetaHuman grooms are: paint where hair grows on the head, plant and
+  comb guides (comb, length, puff, smooth, cut, mirrored), and vEditor grows thousands of strands round them and makes
+  the cards the game draws, with their texture. Six starts from a buzz cut to very long and curly; exported as a hair
+  for your clothing pack. The hair does not move in game. Still a beta: not tried in game.
+
+**Nature Tool (BETA)** — *Tools → Nature Tool*
+
+- Trees, bushes, branches, stumps, logs, grass and rocks — grown from numbers or along branches you draw, pruned by
+  hand, with colours of your own and a wind preview; exported as a FiveM resource with three levels of detail and
+  collision. An item can stand **in the place of one of the game's trees**, so the map's trees become yours. Still a
+  beta: the oak was seen in game, much else was not.
+
+**Installing** — unzip `vEditor-3.0.3-win64.zip` in place of the old folder (your settings are kept). It has a new
+folder, `nature_presets` (the Nature Tool's pictures): keep it beside `vEditor.exe` like `mlo_presets`. As before: keep
+backups, and try what vEditor makes on a test server first.
+
 ## 3.0.2 — 2026-12-12
 
 Two faults of MLO Tools reported in [#2](https://github.com/vEditor-cmyk/vEditor/issues/2) are fixed, and vEditor tells
