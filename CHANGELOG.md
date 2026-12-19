@@ -3,6 +3,17 @@
 What is new in each version of vEditor. Downloads are on the [releases page](https://github.com/vEditor-cmyk/vEditor/releases);
 *Help → Check for Updates…* in vEditor tells you whether a newer version is out.
 
+## 3.0.4 — 2026-12-20
+
+**Fixed**
+
+- *Tools → Map Colours*: postal codes, texts and your own roads could show **under** the game's roads and buildings on
+  the pause map, zoomed in, in some parts of the map ([#4](https://github.com/vEditor-cmyk/vEditor/issues/4)). Each
+  map file keeps its buildings and roads in nine parts, and the game draws them in its own order; vEditor put all of
+  a file's own marks into one part stretched over the whole file. Now each mark is cut along those parts and added to
+  the part it lies in, after the game's roads, so it is drawn over them. **Build** your map resource again to get the
+  fix.
+
 ## 3.0.3 — 2026-12-19
 
 vEditor speaks eight languages now, the Cloth Tool makes clothes move, and two new tools are here as betas: the
