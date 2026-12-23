@@ -239,7 +239,8 @@ a FiveM resource.
   off, or none at all; a window's frame and glass in materials of their own. **Fit to the Building's Doorway**
   sizes a door to the doorway of the house around it — without stretching it.
 - **A house of the game, opened up** — cut doors, windows and holes through a building of the map, delete faces,
-  and drag its corners with **⬚ Points**; the game's files are never changed.
+  and drag its corners with **⬚ Points**; the game's files are never changed. The building is taken in by itself.
+- **Props of the map** — click one to make it the MLO's and move it; *Build* takes it out of the map where it stood.
 - **🩹 Decals** — stains, cracks, dirt and signs stamped or painted over any surface, as in Unreal Engine.
 - **🔧 Pipes and 🏗 steel** — pipes, ducts, conduit and cable trays along walls and ceilings with bends and fixings;
   ceiling grids, I-beams, trusses and tubes.

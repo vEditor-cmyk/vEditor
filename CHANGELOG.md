@@ -3,6 +3,29 @@
 What is new in each version of vEditor. Downloads are on the [releases page](https://github.com/vEditor-cmyk/vEditor/releases);
 *Help → Check for Updates…* in vEditor tells you whether a newer version is out.
 
+## 3.0.5 — 2026-12-23
+
+Fixes and one new thing for *World → MLO*.
+
+**New**
+
+- **Move a prop of the map** — with *Select*, click a prop that stands on the map: it becomes one of the MLO's props where
+  it stood, with the gizmo on it. There is no need to find its `.ymap` and copy it into your resource by hand. *Build*
+  writes that `.ymap` without the prop; Delete or Ctrl+Z gives it back to the map.
+
+**Fixed**
+
+- The map's own door or window could stay in the way of yours, in vEditor and in game, though its collision was cut:
+  the building's model had not been taken into the MLO, and nothing said so. vEditor now takes in every building your
+  doors, windows and holes go through — when the MLO is opened, when one of them is moved or made larger, and always at
+  *Build*. An MLO made with an earlier version is put right by opening it and pressing **Build** again. *Outside walls*
+  turns off when the map's building is the outside of the MLO; tick it again in the Details if you want your own.
+- **Cut Hole** on a building that had been built once before could cut the room's floor instead of the wall.
+- Materials of the MLO could turn white and stay white while you worked.
+- Players could walk through the walls of a room that lies lower than the MLO's origin, with *Outside walls* off. Press
+  **Build** again to get the fix.
+- With *Outside walls* off, the floor and the ceiling showed a little past the walls from outside.
+
 ## 3.0.4 — 2026-12-20
 
 **Fixed**
